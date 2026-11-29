@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'notification_screen.dart';
 
 import '../constants.dart';
 import '../widgets/custom_text.dart';
@@ -23,17 +24,19 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomText(
-          text: 'facebook',
+          text: _selectedIndex == 0 ? 'MonkeyBusiness' : 
+          _selectedIndex == 1 ? 'Notifications' : 'Profile',
           fontSize: ScreenUtil().setSp(25),
-          color: FB_PRIMARY,
-          fontFamily: 'Klavika',
+          color: _selectedIndex == 0 ? FB_PRIMARY : FB_DARK_PRIMARY,
+          fontFamily: _selectedIndex == 0 ? 'Klavika' : 'Frutiger',
         ),
       ),
       body: PageView(
         controller: _pageController,
         children: const <Widget>[
           NewsFeedScreen(),
-          Center(child: Text('Notifications')),
+          NotificationScreen(),
+          Center(child: Text('Profile')),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -47,10 +50,8 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: _onTappedBar,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Notifications',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.notifications), label: 'Notifications'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: FB_PRIMARY,
         currentIndex: _selectedIndex,
